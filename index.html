@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندس محمد فاهم جودة | هندسة النفط والغاز - جامعة البصرة</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oil: {
+                            900: '#060a12',
+                            800: '#0c1322',
+                            700: '#152035',
+                            600: '#1e2d4a',
+                        },
+                        gold: {
+                            400: '#f6d365',
+                            500: '#d4af37',
+                            600: '#aa820a',
+                            700: '#856404',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050811;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Gold Gradient Animations */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF 0%, #F6D365 40%, #D4AF37 70%, #997415 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            position: relative;
+        }
+        .gold-border-glow::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            border-radius: inherit;
+            z-index: -1;
+            transition: opacity 0.5s ease;
+            opacity: 0.5;
+        }
+        .gold-border-glow:hover::after {
+            opacity: 1;
+        }
+
+        /* Glassmorphic Card Style */
+        .glass-card {
+            background: rgba(12, 19, 34, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 35px -5px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Canvas background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060a12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f6d365;
+        }
+
+        /* Hero Flame Glow Effect */
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(6, 10, 18, 0) 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        /* Floating Badge Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-gold-500 selection:text-black">
+
+    <!-- Interactive Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-card bg-opacity-80 border-b border-gold-500/20 px-4 lg:px-12 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Logo / Name -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-gold-600 via-yellow-400 to-gold-400 p-[2px] shadow-lg shadow-gold-500/20">
+                    <div class="w-full h-full bg-oil-900 rounded-full flex items-center justify-center font-bold text-gold-400 text-xl font-tajawal group-hover:scale-95 transition-transform">
+                        م
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg text-white group-hover:text-gold-400 transition-colors">م. محمد فاهم</span>
+                    <span class="text-xs text-gold-500/80 font-tajawal">هندسة النفط والغاز</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-gray-300 hover:text-gold-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid font-xs fa-user text-gold-500"></i> نبذة عُليا
+                </a>
+                <a href="#journey" class="text-gray-300 hover:text-gold-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid font-xs fa-graduation-cap text-gold-500"></i> المسيرة العلمية
+                </a>
+                <a href="#research" class="text-gray-300 hover:text-gold-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid font-xs fa-flask text-gold-500"></i> الأبحاث والمشاريع
+                </a>
+                <a href="#certificates" class="text-gray-300 hover:text-gold-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid font-xs fa-award text-gold-500"></i> الشهادات
+                </a>
+                <a href="#languages" class="text-gray-300 hover:text-gold-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid font-xs fa-language text-gold-500"></i> اللغات
+                </a>
+            </nav>
+
+            <!-- CTA Contact Button -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="#contact" class="relative inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-black bg-gradient-to-r from-yellow-400 via-gold-500 to-amber-600 rounded-full shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-105 transition-all duration-300">
+                    <i class="fa-solid fa-paper-plane me-2"></i> تواصل معي
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-toggle" class="md:hidden text-gray-300 hover:text-gold-400 text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden flex-col gap-4 pt-4 pb-2 border-t border-gold-500/20 mt-3 text-sm">
+            <a href="#about" class="mobile-link text-gray-300 hover:text-gold-400 py-1"><i class="fa-solid fa-user text-gold-500 w-6"></i> نبذة عُليا</a>
+            <a href="#journey" class="mobile-link text-gray-300 hover:text-gold-400 py-1"><i class="fa-solid fa-graduation-cap text-gold-500 w-6"></i> المسيرة العلمية</a>
+            <a href="#research" class="mobile-link text-gray-300 hover:text-gold-400 py-1"><i class="fa-solid fa-flask text-gold-500 w-6"></i> الأبحاث والمشاريع</a>
+            <a href="#certificates" class="mobile-link text-gray-300 hover:text-gold-400 py-1"><i class="fa-solid fa-award text-gold-500 w-6"></i> الشهادات والأوسمة</a>
+            <a href="#languages" class="mobile-link text-gray-300 hover:text-gold-400 py-1"><i class="fa-solid fa-language text-gold-500 w-6"></i> اللغات المتقنة</a>
+            <a href="#contact" class="mobile-link text-gold-400 font-bold py-2"><i class="fa-solid fa-paper-plane text-gold-500 w-6"></i> تواصل معي</a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 pt-24">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="min-h-[90vh] flex items-center justify-center relative px-4 lg:px-12 py-12 overflow-hidden">
+            <div class="hero-glow top-1/4 right-1/4"></div>
+            <div class="hero-glow bottom-10 left-10"></div>
+
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        طالب هندسة النفط والغاز - جامعة البصرة
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight font-cairo">
+                        المهندس <br>
+                        <span class="gold-gradient-text text-5xl sm:text-6xl lg:text-7xl">محمد فاهم جودة</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed font-tajawal">
+                        طامحٌ ينبض بالشغف الهندسي في مجالات <span class="text-gold-400 font-bold">إدارة ضغوط المكامن النفطية</span>، تقنيات استرداد النفط المحسن (<span class="text-gold-400 font-bold">EOR</span>)، وأنظمة الإمداد الحراري للمحطات الغازية. مسيرة تتوجت بالصدارة والتميز الأكاديمي.
+                    </p>
+
+                    <!-- Key Stats Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-800/80">
+                        <div class="glass-card p-4 rounded-xl text-center">
+                            <span class="block text-2xl sm:text-3xl font-black text-gold-400">97.91%</span>
+                            <span class="text-xs text-gray-400">معدل السادس العلمي</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl text-center">
+                            <span class="block text-2xl sm:text-3xl font-black text-gold-400">المرتبة #1</span>
+                            <span class="text-xs text-gray-400">الأول على الفرقدين</span>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl text-center">
+                            <span class="block text-2xl sm:text-3xl font-black text-gold-400">2 أبحاث</span>
+                            <span class="text-xs text-gray-400">أبحاث علمية رصينة</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#research" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-black font-bold shadow-xl shadow-gold-500/20 hover:scale-105 transition-transform flex items-center gap-2">
+                            <i class="fa-solid fa-microscope"></i> استعراض الأبحاث
+                        </a>
+                        <a href="#contact" class="px-8 py-3.5 rounded-xl glass-card text-white font-semibold hover:border-gold-500/60 hover:text-gold-400 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-address-book"></i> معلومات التواصل
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic Visual / Rig Badge -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-3xl glass-card p-6 flex flex-col justify-between border-2 border-gold-500/30 shadow-2xl animate-float">
+                        <!-- Corner accents -->
+                        <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-gold-400 rounded-tr-3xl"></div>
+                        <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-gold-400 rounded-bl-3xl"></div>
+
+                        <div class="flex justify-between items-start">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-oil-800 border border-gold-500/40 flex items-center justify-center text-gold-400 text-2xl">
+                                <i class="fa-solid fa-oil-well"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs bg-gold-500/10 text-gold-400 border border-gold-500/30 font-bold">
+                                النفط والطاقة
+                            </span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="text-xs text-gold-500/80 uppercase font-mono tracking-widest">جامعة البصرة - العراق</div>
+                            <h3 class="text-2xl font-bold text-white">هندسة المكامن والإنتاج النفطي</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                رؤية هندسية تسعى لتطوير إنتاج الطاقة والاستفادة القصوى من تقنيات الحقن الحديثة للحفاظ على استدامة المكامن.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-gold-500/20 flex items-center justify-between text-xs text-gray-300">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-check-double text-gold-400"></i> ميكانيك وسلامة HSE</span>
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-globe text-gold-400"></i> 3 لغات</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT & STATS SECTION -->
+        <section id="about" class="py-20 px-4 lg:px-12 relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center space-y-3 mb-16">
+                    <h2 class="text-xs font-bold text-gold-400 uppercase tracking-widest">الملف الشخصي</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black text-white">التميز الهندسي برؤية متكاملة</h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">التفوق الأكاديمي</h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            حاصل على مرتبة الشرف الأولى في جامعة الفرقدين باختصاص هندسة النفط، تكللت بانتفال نوعي لتكملة المسيرة المشرفة في جامعة البصرة.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass-card p-8 rounded-2xl relative overflow-hidden group border-gold-500/30">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">الابتكار البحثي</h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            إنجاز بحثين علميين متقدمين في غاز النيتروجين لمكامن المحطات وحقن ثاني أكسيد الكربون لاسترداد النفط، فضلاً عن مشاريع تعديل ضغوط المكامن.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3">المهارات والشهادات</h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            تعزيز المعرفة الميدانية بشهادات متخصصة في السلامة البيئية والصناعية (HSE)، ميكانيك الفيزياء، وإدارة الأعمال إلى جانب اللغات العالمية.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMIC JOURNEY TIMELINE SECTION -->
+        <section id="journey" class="py-20 px-4 lg:px-12 relative bg-oil-800/40">
+            <div class="max-w-5xl mx-auto">
+                
+                <div class="text-center space-y-3 mb-16">
+                    <h2 class="text-xs font-bold text-gold-400 uppercase tracking-widest">محطات النجاح</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black text-white">المسيرة الأكاديمية والعلمية</h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+                </div>
+
+                <div class="relative border-r-2 border-gold-500/30 mr-4 sm:mr-32 space-y-12">
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="relative pr-8 sm:pr-12">
+                        <!-- Dot Icon -->
+                        <div class="absolute -right-3 top-0 w-6 h-6 rounded-full bg-gold-500 border-4 border-oil-900 flex items-center justify-center text-black text-xs">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <div class="glass-card p-6 sm:p-8 rounded-2xl border-r-4 border-r-gold-500">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/30">التخرج الثانوي</span>
+                                <span class="text-xs text-gray-400 font-mono">الفرع العلمي</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">الإعدادية المركزية للبنين</h4>
+                            <p class="text-gold-400 font-bold text-lg mt-1">المعدل النهائي: 97.91%</p>
+                            <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                                التخرج بنجاح وتفوق باهر من الصف السادس العلمي في واحدة من أعرق إعداديات البنين، مما مهد الطريق للتخصص في هندسة النفط.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="relative pr-8 sm:pr-12">
+                        <div class="absolute -right-3 top-0 w-6 h-6 rounded-full bg-gold-500 border-4 border-oil-900 flex items-center justify-center text-black text-xs">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div class="glass-card p-6 sm:p-8 rounded-2xl border-r-4 border-r-gold-500">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">صدارة الدفعة</span>
+                                <span class="text-xs text-gray-400 font-mono">جامعة الفرقدين</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">الأول على جامعة الفرقدين</h4>
+                            <p class="text-gold-400 font-semibold text-sm mt-1">تخصص هندسة النفط</p>
+                            <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                                نيل المركز الأول والقمة الأكاديمية على مستوى الجامعة والتخصص، بفضل التحصيل العلمي الرفيع والمواظبة البحثية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="relative pr-8 sm:pr-12">
+                        <div class="absolute -right-3 top-0 w-6 h-6 rounded-full bg-gold-500 border-4 border-oil-900 flex items-center justify-center text-black text-xs">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div class="glass-card p-6 sm:p-8 rounded-2xl border-r-4 border-r-gold-500">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">المحطة الحالية</span>
+                                <span class="text-xs text-gray-400 font-mono">عاصمة النفط</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">جامعة البصرة - كلية الهندسة</h4>
+                            <p class="text-gold-400 font-semibold text-sm mt-1">قسم هندسة النفط</p>
+                            <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                                الانتقال إلى جامعة البصرة لمواصلة التميز العلمي والعملي وسط أكبر الحقول النفطية والمراكز البحثية المتخصصة في المنطقة.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RESEARCH & PROJECTS SECTION -->
+        <section id="research" class="py-20 px-4 lg:px-12 relative">
+            <div class="max-w-6xl mx-auto">
+                
+                <div class="text-center space-y-3 mb-16">
+                    <h2 class="text-xs font-bold text-gold-400 uppercase tracking-widest">النتاج العلمي</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black text-white">الأبحاث والمشاريع التطبيقية</h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+                </div>
+
+                <!-- Researches Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                    
+                    <!-- Research 1 -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col justify-between border-t-2 border-t-gold-400 hover:scale-[1.01] transition-transform">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-md text-xs font-bold bg-gold-500/10 text-gold-400 border border-gold-500/30">
+                                    <i class="fa-solid fa-file-lines me-1"></i> البحث الأول
+                                </span>
+                                <span class="text-xs text-gray-400">مراجعة مرجعية</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white mb-4 leading-snug">
+                                مراجعة للدراسات السابقة حول تنفيذ نظام إمداد غاز النيتروجين إلى غرفة الاحتراق في محطات توليد الطاقة بالغاز
+                            </h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                                دراسة علمية دقيقة تدرس كفاءة تزويد النيتروجين لغرف الاحتراق في التوربينات والمحطات الغازية لتقليل الانبعاثات وتحسين الأداء الحراري، مع تحليل التأثيرات الديناميكية والميكانيكية.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gold-400">
+                            <span><i class="fa-solid fa-bolt me-1"></i> الكفاءة الحرارية والغاز</span>
+                            <span>إعداد: م. محمد فاهم</span>
+                        </div>
+                    </div>
+
+                    <!-- Research 2 -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col justify-between border-t-2 border-t-gold-400 hover:scale-[1.01] transition-transform">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-md text-xs font-bold bg-gold-500/10 text-gold-400 border border-gold-500/30">
+                                    <i class="fa-solid fa-atom me-1"></i> البحث الثاني
+                                </span>
+                                <span class="text-xs text-gray-400">مراجعة شاملة</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white mb-4 leading-snug">
+                                حقن ثاني أكسيد الكربون لتعزيز استرداد النفط: مراجعة شاملة (CO₂ EOR)
+                            </h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                                مراجعة مستفيضة لتقنيات حقن CO₂ في المكامن النفطية كوسيلة لتعزيز الاستخلاص الثانوي والثلاثي للنفط (Enhanced Oil Recovery) ودورها الفعال في احتجاز الكربون وحماية البيئة.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gold-400">
+                            <span><i class="fa-solid fa-droplet me-1"></i> EOR & Carbon Storage</span>
+                            <span>إعداد: م. محمد فاهم</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Featured Team Project Banner -->
+                <div class="glass-card p-8 rounded-3xl border border-gold-500/40 relative overflow-hidden">
+                    <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-gold-500/10 rounded-full blur-3xl"></div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/40">
+                                <i class="fa-solid fa-users"></i> عمل جماعي هندسي
+                            </div>
+                            <h4 class="text-2xl sm:text-3xl font-black text-white">مشروع تعديل ضغوط المكامن النفطية</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                المشاركة الفعالة ضمن فريق هندسي متخصص في دراسة وتعديل ضغوط طبقات المكامن النفطية (Reservoir Pressure Management)، بما يضمن استقرار التدفق والمحافظة على طاقة المكمن الطبيعية لأطول فترة إنتاجية ممكنة.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="w-full p-6 rounded-2xl bg-oil-900/80 border border-gold-500/20 text-center space-y-3">
+                                <i class="fa-solid fa-gauge-high text-4xl text-gold-400"></i>
+                                <div class="text-sm font-bold text-white">محاكاة وتحليل الضغوط</div>
+                                <div class="text-xs text-gray-400">Reservoir Engineering Team</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CERTIFICATES SECTION -->
+        <section id="certificates" class="py-20 px-4 lg:px-12 relative bg-oil-800/30">
+            <div class="max-w-6xl mx-auto">
+                
+                <div class="text-center space-y-3 mb-16">
+                    <h2 class="text-xs font-bold text-gold-400 uppercase tracking-widest">مؤهلات إضافية</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black text-white">الشهادات التقديرية والتخصصية</h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Cert 1: English -->
+                    <div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-gold-600 to-amber-400 mx-auto flex items-center justify-center text-black text-2xl font-bold mb-4 shadow-lg shadow-gold-500/20">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">شهادة اللغة الإنجليزية</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            إتقان المهارات اللغوية والأكاديمية للتواصل التقني وإعداد الأبحاث الدولية.
+                        </p>
+                    </div>
+
+                    <!-- Cert 2: Mechanics of Physics -->
+                    <div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-gold-600 to-amber-400 mx-auto flex items-center justify-center text-black text-2xl font-bold mb-4 shadow-lg shadow-gold-500/20">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">شهادة ميكانيك الفيزياء</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            تعمّق في الفيزياء التطبيقية والميكانيكا التي تشكل أساس الهندسة النفطية.
+                        </p>
+                    </div>
+
+                    <!-- Cert 3: HSE -->
+                    <div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-gold-600 to-amber-400 mx-auto flex items-center justify-center text-black text-2xl font-bold mb-4 shadow-lg shadow-gold-500/20">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">شهادة السلامة HSE</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            معايير الصحة والسلامة المهنية والبيئية المتبعة عالمياً في المنشآت النفطية.
+                        </p>
+                    </div>
+
+                    <!-- Cert 4: Business Administration -->
+                    <div class="glass-card p-6 rounded-2xl text-center group hover:-translate-y-2 transition-transform">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-gold-600 to-amber-400 mx-auto flex items-center justify-center text-black text-2xl font-bold mb-4 shadow-lg shadow-gold-500/20">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">إدارة الأعمال</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            مهارات القيادة والتخطيط الاستراتيجي وإدارة المشاريع الهندسية بكفاءة.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LANGUAGES SECTION -->
+        <section id="languages" class="py-20 px-4 lg:px-12 relative">
+            <div class="max-w-4xl mx-auto">
+                
+                <div class="text-center space-y-3 mb-16">
+                    <h2 class="text-xs font-bold text-gold-400 uppercase tracking-widest">التواصل والتعبير</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black text-white">المهارات اللغوية</h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Arabic -->
+                    <div class="glass-card p-6 rounded-2xl border-b-2 border-b-gold-400 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-white">العربية</span>
+                            <span class="px-2 py-0.5 rounded text-xs bg-gold-500/20 text-gold-400 font-bold">اللغة الأم</span>
+                        </div>
+                        <div class="w-full bg-oil-900 rounded-full h-2.5 overflow-hidden border border-gold-500/20">
+                            <div class="bg-gradient-to-r from-gold-500 to-amber-400 h-full w-[100%] rounded-full"></div>
+                        </div>
+                        <p class="text-xs text-gray-400">طلاقة تامة في التحدث والتعبير العلمي والأكاديمي.</p>
+                    </div>
+
+                    <!-- English -->
+                    <div class="glass-card p-6 rounded-2xl border-b-2 border-b-gold-400 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-white">الإنجليزية</span>
+                            <span class="px-2 py-0.5 rounded text-xs bg-gold-500/20 text-gold-400 font-bold">متقن / Fluent</span>
+                        </div>
+                        <div class="w-full bg-oil-900 rounded-full h-2.5 overflow-hidden border border-gold-500/20">
+                            <div class="bg-gradient-to-r from-gold-500 to-amber-400 h-full w-[90%] rounded-full"></div>
+                        </div>
+                        <p class="text-xs text-gray-400">كتابة وقراءة الأبحاث وقراءات المراجع الهندسية العالمية.</p>
+                    </div>
+
+                    <!-- French -->
+                    <div class="glass-card p-6 rounded-2xl border-b-2 border-b-gold-400 space-y-4 relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-white">الفرنسية</span>
+                            <span class="px-2 py-0.5 rounded text-xs bg-amber-500/20 text-amber-300 font-bold">قريباً / Learning</span>
+                        </div>
+                        <div class="w-full bg-oil-900 rounded-full h-2.5 overflow-hidden border border-gold-500/20">
+                            <div class="bg-gradient-to-r from-gold-500 to-amber-400 h-full w-[45%] rounded-full"></div>
+                        </div>
+                        <p class="text-xs text-gray-400">قيد التعلم والتطوير كـ لغة ثالثة قريباً لإثراء المعرفة.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT & FOOTER SECTION -->
+        <section id="contact" class="py-20 px-4 lg:px-12 relative bg-oil-800/60 border-t border-gold-500/20">
+            <div class="max-w-5xl mx-auto">
+                
+                <div class="text-center space-y-3 mb-16">
+                    <h2 class="text-xs font-bold text-gold-400 uppercase tracking-widest">تواصل مباشر</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black text-white">يسعدني تواصلكم واهتمامكم</h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    
+                    <!-- Phone Contact -->
+                    <a href="tel:07859210515" class="glass-card p-8 rounded-2xl text-center group hover:border-gold-500 transition-all">
+                        <div class="w-14 h-14 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-1">الهاتف المحمول</h4>
+                        <p class="text-gold-400 font-mono font-bold dir-ltr text-lg">07859210515</p>
+                        <span class="inline-block mt-3 text-xs text-gray-400 group-hover:text-white transition-colors">انقر للاتصال المباشر</span>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/mmo7_" target="_blank" rel="noopener noreferrer" class="glass-card p-8 rounded-2xl text-center group hover:border-gold-500 transition-all">
+                        <div class="w-14 h-14 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-1">انستغرام</h4>
+                        <p class="text-gold-400 font-mono font-bold text-lg">@mmo7_</p>
+                        <span class="inline-block mt-3 text-xs text-gray-400 group-hover:text-white transition-colors">زيارة الحساب الشخصي</span>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me/hf_gm" target="_blank" rel="noopener noreferrer" class="glass-card p-8 rounded-2xl text-center group hover:border-gold-500 transition-all">
+                        <div class="w-14 h-14 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-1">تيليجرام</h4>
+                        <p class="text-gold-400 font-mono font-bold text-lg">@hf_gm</p>
+                        <span class="inline-block mt-3 text-xs text-gray-400 group-hover:text-white transition-colors">مراسلة عبر تيليجرام</span>
+                    </a>
+
+                </div>
+
+                <!-- Interactive Quick Copy Card -->
+                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-gold-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-copy"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-bold">نسخ معلومات الاتصال السريعة</h5>
+                            <p class="text-xs text-gray-400">اضغط للنسخ الفوري لرقم الهاتف والمقابض الرسمية</p>
+                        </div>
+                    </div>
+                    <button id="copy-btn" onclick="copyContactInfo()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-bold text-xs uppercase tracking-wider transition-colors">
+                        نسخ البيانات
+                    </button>
+                </div>
+
+                <!-- Copyright -->
+                <div class="text-center pt-16 border-t border-gray-800/80 mt-16 text-xs text-gray-400 space-y-2">
+                    <p>© جميع الحقوق محفوظة للمهندس <span class="text-gold-400 font-bold">محمد فاهم منخي جوده</span></p>
+                    <p class="text-gray-400 font-tajawal">قسم هندسة النفط - جامعة البصرة</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 glass-card px-6 py-4 rounded-xl border border-gold-500/40 text-gold-400 flex items-center gap-3 shadow-2xl">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+        <span id="toast-text" class="text-sm font-semibold text-white">تم النسخ بنجاح!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Copy Contact Information Function
+        function copyContactInfo() {
+            const contactDetails = `المهندس محمد فاهم جودة منخي\nهندسة النفط - جامعة البصرة\nالهاتف: 07859210515\nإنستغرام: @mmo7_\nتيليجرام: @hf_gm`;
+            
+            // Clipboard fallback logic
+            const tempInput = document.createElement("textarea");
+            tempInput.value = contactDetails;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast("تم نسخ معلومات المهندس محمد فاهم بنجاح!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Particle Canvas Background Animation
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        const numberOfParticles = 45;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.color = Math.random() > 0.4 ? 'rgba(212, 175, 55, ' + (Math.random() * 0.4 + 0.1) + ')' : 'rgba(255, 255, 255, ' + (Math.random() * 0.2) + ')';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let dx = particlesArray[a].x - particlesArray[b].x;
+                    let dy = particlesArray[a].y - particlesArray[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 140) {
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${0.12 - distance/1400})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
+
